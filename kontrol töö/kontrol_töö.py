@@ -1,36 +1,36 @@
-print("Kolmnurga kontroll")
-a=float(input("Sisesta 1. külje pikkus => "))
-b=float(input("Sisesta 2. külje pikkus => "))
-c=float(input("Sisesta 3. külje pikkus => "))
-if a+b>c and a+c>b and b+c>a:
-    print("Kolmnurk on olemas")
-    if a==b==c:
-        print("Kolmnurk on võrdkülgne")
-    elif a==b and b==c:
-        print("Kolmnurk on võrdhaarne")
-    elif a==b:
-        print("Kolmnurk on erikülgne")
+print("Ruutvõrrandi lahendamine")
+a=float(input("Sisesta a => "))
+b=float(input("Sisesta b => "))
+c=float(input("Sisesta c => "))
+D=b*b-4*a*c
+if D>0:
+    x1=(-b+D**0.5)/(2*a)
+    x2=(-b-D**0.5)/(2*a)
+    print("Kaks lahendit:", x1, x2)
+elif D==0:
+    x=-b/(2*a)
+    print("Üks lahend:", x)
 else:
-    print("Sellist kolmnurka ei ole olemas")
+    print("Reaalarvulised lahendid puuduvad")
+print("Palga arvutamine")
+tunnid=float(input("Sisesta töötunnid nädalas => "))
+tunnitasu=float(input("Sisesta tunnitasu (€) => "))
+if tunnid<0 or tunnid>168:
+    print("Vigane tundide arv")
+elif tunnid<=40:
+    palk=tunnid*tunnitasu
+    print("Nädalapalk:", palk, "€")
+else:
+    palk=40*tunnitasu+(tunnid-40)*tunnitasu*1.5
+    print("Nädalapalk koos ületundidega:", palk, "€")
 print()
-print("Hinde arvutamine")
-punktid=int(input("Sisesta punktide arv (0-100) => "))
-if punktid<0 or punktid>100:
-    print("Vigane punktide arv")
-elif punktid>=90:
-    print("Hinne: 5")
-elif punktid>=75:
-    print("Hinne: 4")
-elif punktid>=50:
-    print("Hinne: 3")
+print("Parkimise hind")
+tunnid=int(input("Sisesta parkimise aeg tundides => "))
+if tunnid<=0:
+    print("Vigane aeg")
+elif tunnid>=8:
+    print("Hind: 10 € (päevapilet)")
+elif tunnid>=3:
+    print("Hind: 5 €")
 else:
-    print("Hinne: 2")
-print()
-print("Pileti hind")
-vanus=int(input("Sisesta oma vanus => "))
-if vanus<7:
-    print("Pilet on tasuta")
-elif 7<=vanus<=18 or vanus>=65:
-    print("Pileti hind on 3 €")
-else:
-    print("Pileti hind on 6 €")
+    print("Hind: 2 €")
