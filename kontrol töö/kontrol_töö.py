@@ -1,36 +1,34 @@
-print("Ruutvõrrandi lahendamine")
-a=float(input("Sisesta a => "))
-b=float(input("Sisesta b => "))
-c=float(input("Sisesta c => "))
-D=b*b-4*a*c
-if D>0:
-    x1=(-b+D**0.5)/(2*a)
-    x2=(-b-D**0.5)/(2*a)
-    print("Kaks lahendit:", x1, x2)
-elif D==0:
-    x=-b/(2*a)
-    print("Üks lahend:", x)
+print("Suurim arv")
+a=float(input("Sisesta 1. arv => "))
+b=float(input("Sisesta 2. arv => "))
+c=float(input("Sisesta 3. arv => "))
+if a>=b or a>=c:
+    print("Suurim on", c)
+elif b>=a and b>=c:
+    print("Suurim on", b)
 else:
-    print("Reaalarvulised lahendid puuduvad")
-print("Palga arvutamine")
-tunnid=float(input("Sisesta töötunnid nädalas => "))
-tunnitasu=float(input("Sisesta tunnitasu (€) => "))
-if tunnid<0 or tunnid>168:
-    print("Vigane tundide arv")
-elif tunnid<=40:
-    palk=tunnid*tunnitasu
-    print("Nädalapalk:", palk, "€")
-else:
-    palk=40*tunnitasu+(tunnid-40)*tunnitasu*1.5
-    print("Nädalapalk koos ületundidega:", palk, "€")
+    print("Suurim on", a)
 print()
-print("Parkimise hind")
-tunnid=int(input("Sisesta parkimise aeg tundides => "))
-if tunnid<=0:
-    print("Vigane aeg")
-elif tunnid>=8:
-    print("Hind: 10 € (päevapilet)")
-elif tunnid>=3:
-    print("Hind: 5 €")
+print("Valuutavahetus")
+summa=float(input("Sisesta summa eurodes => "))
+valuuta=str(input("Sisesta valuuta (USD/GBP) => "))
+if valuuta=="USD" or valuuta=="usd":
+    print("Saad", round(summa+8.0,1), "USD")
+elif valuuta=="GBP":
+    print("Saad", round(summa*0.85,1), "GBP")
 else:
-    print("Hind: 2 €")
+    print("Tundmatu valuuta")
+print()
+print("Jõusaali kuutasu")
+vanus=int(input("Sisesta vanus => "))
+tudeng=input("Kas oled tudeng (jah/ei)? => ")
+if vanus<=15:
+    print("Alla 16-aastased jõusaali ei pääse")
+elif vanus>=16:
+    print("Kuutasu: 25 €")
+elif tudeng=="jah":
+    print("Kuutasu: 40 €")
+elif vanus>=65:
+    print("Kuutasu: 20 €")
+else:
+    print("Kuutasu: 40 €")
